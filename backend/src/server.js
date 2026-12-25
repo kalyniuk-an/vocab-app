@@ -2,12 +2,15 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
+import wordsRouter from "./routes/words.js";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
 
 app.use(cors());
 app.use(express.json());
+
+app.use("/words", wordsRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "Vocab API works" });
