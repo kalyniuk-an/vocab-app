@@ -1,6 +1,7 @@
 import axios from "axios";
 import type { Answer } from "@/types/answer";
-import type { Question, Topic } from "@/types/question";
+import type { Topic } from "@/lib/topics";
+import type { Question } from "@/types/question";
 import type { Word } from "@/types/word";
 import { backendApi } from "./api";
 
