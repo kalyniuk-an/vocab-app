@@ -4,3 +4,5 @@ export interface Word {
   transcription: string;
   translation: string;
 }
+
+export type NewWord = Omit<Word, "_id">;
