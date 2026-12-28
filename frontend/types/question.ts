@@ -1,9 +1,10 @@
-export type Topic = "html-css" | "javascript" | "react" | "nodejs";
+import type { Topic } from "@/lib/topics";
 
 export interface Question {
   _id: string;
   topic: Topic;
   text: string;
+  hasAnswer: boolean;
   createdAt: string;
   updatedAt: string;
 }
