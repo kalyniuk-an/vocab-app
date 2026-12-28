@@ -1,0 +1,12 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px;
+}
+
+.link {
+  padding: 24px 32px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
