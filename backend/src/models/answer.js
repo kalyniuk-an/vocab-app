@@ -18,3 +18,5 @@ const answerSchema = new Schema(
     versionKey: false,
   },
 );
+
+export const Answer = model("Answer", answerSchema);
