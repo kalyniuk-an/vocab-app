@@ -51,7 +51,9 @@ export default async function QuestionList({ topic }: QuestionListProps) {
       ) : (
         <ol className={css.list}>
           {questions.map((question) => (
-            <li key={question._id}>{question.text}</li>
+            <li key={question._id}>
+              <Link href={`/questions/${question._id}`}>{question.text}</Link>
+            </li>
           ))}
         </ol>
       )}
