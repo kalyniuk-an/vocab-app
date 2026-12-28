@@ -1,0 +1,28 @@
+.answer {
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+.answer :is(h1, h2, h3, p, ul, ol, pre, blockquote, table, hr) {
+  margin-bottom: 16px;
+}
+
+.answer :is(ul, ol) {
+  padding-left: 24px;
+}
+
+.answer pre {
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.answer code {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.answer blockquote {
+  padding-left: 16px;
+  border-left: 3px solid currentColor;
+}
