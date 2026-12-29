@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Answer from "@/components/Answer/Answer";
 import { getQuestion } from "@/lib/api/serverApi";
 import { TOPICS } from "@/lib/topics";
+import SpeakSelection from "@/components/SpeakSelection/SpeakSelection";
 
 export default async function QuestionPage({
   params,
@@ -20,6 +21,7 @@ export default async function QuestionPage({
         ← {topic?.label ?? "До списку"}
       </Link>
       <Answer questionId={id} />
+      <SpeakSelection />
     </main>
   );
 }
