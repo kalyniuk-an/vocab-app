@@ -1,0 +1,11 @@
+.button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 12px 16px;
+  color: var(--background);
+  background: var(--foreground);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
