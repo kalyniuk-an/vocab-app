@@ -20,6 +20,15 @@ export const getQuestions = async (req, res) => {
   );
 };
 
+export const getQuestion = async (req, res) => {
+  const question = await Question.findById(req.params.id);
+  if (!question) {
+    return res.status(404).json({ message: "Question not found" });
+  }
+
+  res.json(question);
+};
+
 export const createQuestion = async (req, res) => {
   const { topic, text } = req.body;
   const question = await Question.create({ topic, text });
