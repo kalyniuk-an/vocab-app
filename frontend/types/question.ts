@@ -8,3 +8,5 @@ export interface Question {
   createdAt: string;
   updatedAt: string;
 }
+
+export type QuestionDetails = Omit<Question, "hasAnswer">;

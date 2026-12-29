@@ -1,9 +1,14 @@
 import axios from "axios";
-import type { Answer } from "@/types/answer";
 import type { Topic } from "@/lib/topics";
-import type { Question } from "@/types/question";
+import type { Answer } from "@/types/answer";
+import type { Question, QuestionDetails } from "@/types/question";
 import type { Word } from "@/types/word";
 import { backendApi } from "./api";
+
+const isNotFound = (error: unknown, message: string) =>
+  axios.isAxiosError(error) &&
+  error.response?.status === 404 &&
+  error.response.data?.message === message;
 
 export const getWords = async (): Promise<Word[]> => {
   const { data } = await backendApi.get<Word[]>("/words");
@@ -17,6 +22,18 @@ export const getQuestions = async (topic?: Topic): Promise<Question[]> => {
   return data;
 };
 
+export const getQuestion = async (
+  id: string,
+): Promise<QuestionDetails | null> => {
+  try {
+    const { data } = await backendApi.get<QuestionDetails>(`/questions/${id}`);
+    return data;
+  } catch (error) {
+    if (isNotFound(error, "Question not found")) return null;
+    throw error;
+  }
+};
+
 export const getAnswer = async (questionId: string): Promise<Answer | null> => {
   try {
     const { data } = await backendApi.get<Answer>(
@@ -24,13 +41,7 @@ export const getAnswer = async (questionId: string): Promise<Answer | null> => {
     );
     return data;
   } catch (error) {
-    if (
-      axios.isAxiosError(error) &&
-      error.response?.status === 404 &&
-      error.response.data?.message === "Answer not found"
-    ) {
-      return null;
-    }
+    if (isNotFound(error, "Answer not found")) return null;
     throw error;
   }
 };
