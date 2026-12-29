@@ -1,0 +1,27 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 24px;
+  background: var(--background);
+  border-bottom: 1px solid currentColor;
+}
+
+.list {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.link:hover,
+.link:focus-visible,
+.link[aria-current="page"] {
+  color: var(--background);
+  background: var(--foreground);
+}
