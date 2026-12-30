@@ -1,0 +1,35 @@
+.toolbar {
+  position: fixed;
+  z-index: 2;
+  width: max-content;
+  max-width: 280px;
+  padding: 6px;
+  color: var(--background);
+  background: var(--foreground);
+  border-radius: 12px;
+}
+
+.buttons {
+  display: flex;
+  gap: 3px;
+}
+
+.button {
+  padding: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.result {
+  padding: 3px 6px;
+  overflow-wrap: anywhere;
+}

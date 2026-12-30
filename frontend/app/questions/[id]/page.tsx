@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Answer from "@/components/Answer/Answer";
 import { getQuestion } from "@/lib/api/serverApi";
 import { TOPICS } from "@/lib/topics";
-import SpeakSelection from "@/components/SpeakSelection/SpeakSelection";
+import SpeakSelection from "@/components/SelectionToolbar/SelectionToolbar";
 
 export default async function QuestionPage({
   params,
