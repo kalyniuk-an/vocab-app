@@ -1,18 +1,8 @@
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import type { Answer as AnswerData } from "@/types/answer";
+import UploadAnswer from "@/components/UploadAnswer/UploadAnswer";
+import { getAnswer } from "@/lib/api/serverApi";
 import css from "./Answer.module.css";
-
-const getAnswer = async (questionId: string): Promise<AnswerData | null> => {
-  const res = await fetch(
-    `${process.env.API_URL}/questions/${questionId}/answer`,
-    { cache: "no-store" },
-  );
-
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error("Failed to load answer");
-  return res.json();
-};
 
 interface AnswerProps {
   questionId: string;
@@ -20,12 +10,21 @@ interface AnswerProps {
 
 export default async function Answer({ questionId }: AnswerProps) {
   const answer = await getAnswer(questionId);
-
-  if (!answer) return <p>Відповіді поки немає</p>;
+  const isAdmin = Boolean(process.env.ADMIN_KEY);
 
   return (
-    <article className={css.answer}>
-      <Markdown remarkPlugins={[remarkGfm]}>{answer.content}</Markdown>
-    </article>
+    <>
+      {isAdmin && (
+        <UploadAnswer questionId={questionId} hasAnswer={Boolean(answer)} />
+      )}
+
+      {answer ? (
+        <article className={css.answer}>
+          <Markdown remarkPlugins={[remarkGfm]}>{answer.content}</Markdown>
+        </article>
+      ) : (
+        <p>Відповіді поки немає</p>
+      )}
+    </>
   );
 }

@@ -45,3 +45,15 @@ export const getAnswer = async (questionId: string): Promise<Answer | null> => {
     throw error;
   }
 };
+
+export const saveAnswer = async (
+  questionId: string,
+  content: string,
+): Promise<Answer> => {
+  const { data } = await backendApi.put<Answer>(
+    `/questions/${questionId}/answer`,
+    { content },
+    { headers: { "x-admin-key": process.env.ADMIN_KEY } },
+  );
+  return data;
+};
