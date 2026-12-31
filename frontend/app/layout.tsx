@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <Snow />
-        <Header />
+        <Header isAdmin={Boolean(process.env.ADMIN_KEY)} />
         {children}
       </body>
     </html>

@@ -24,14 +24,15 @@ export default async function SuggestionsPage() {
         <article key={_id} className={css.item}>
           <h2>{questionId.text}</h2>
           <div className={css.columns}>
+            {currentAnswer && (
+              <details>
+                <summary className={css.summary}>Поточна відповідь</summary>
+                <pre className={css.text}>{currentAnswer.content}</pre>
+              </details>
+            )}
+
             <section>
-              <h3>Зараз</h3>
-              <pre className={css.text}>
-                {currentAnswer?.content ?? "Відповіді немає"}
-              </pre>
-            </section>
-            <section>
-              <h3>Пропозиція</h3>
+              <h3>{currentAnswer ? "Пропозиція" : "Нова відповідь"}</h3>
               <pre className={css.text}>{content}</pre>
             </section>
           </div>
