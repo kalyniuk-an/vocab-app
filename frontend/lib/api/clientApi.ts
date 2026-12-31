@@ -27,3 +27,10 @@ export const translateText = async (
     throw error;
   }
 };
+
+export const suggestAnswer = async (
+  questionId: string,
+  content: string,
+): Promise<void> => {
+  await api.post(`/questions/${questionId}/suggestions`, { content });
+};
