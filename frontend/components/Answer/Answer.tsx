@@ -2,6 +2,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import UploadAnswer from "@/components/UploadAnswer/UploadAnswer";
 import { getAnswer } from "@/lib/api/serverApi";
+import SuggestAnswer from "../SuggestAnswer/SuggestAnswer";
 import css from "./Answer.module.css";
 
 interface AnswerProps {
@@ -25,6 +26,7 @@ export default async function Answer({ questionId }: AnswerProps) {
       ) : (
         <p>Відповіді поки немає</p>
       )}
+      <SuggestAnswer questionId={questionId} hasAnswer={Boolean(answer)} />
     </>
   );
 }
