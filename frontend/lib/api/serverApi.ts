@@ -1,4 +1,5 @@
 import axios from "axios";
+import { cache } from "react";
 import type { Topic } from "@/lib/topics";
 import type { Answer } from "@/types/answer";
 import type { Question, QuestionDetails } from "@/types/question";
@@ -25,17 +26,19 @@ export const getQuestions = async (topic?: Topic): Promise<Question[]> => {
   return data;
 };
 
-export const getQuestion = async (
-  id: string,
-): Promise<QuestionDetails | null> => {
-  try {
-    const { data } = await backendApi.get<QuestionDetails>(`/questions/${id}`);
-    return data;
-  } catch (error) {
-    if (isNotFound(error, "Question not found")) return null;
-    throw error;
-  }
-};
+export const getQuestion = cache(
+  async (id: string): Promise<QuestionDetails | null> => {
+    try {
+      const { data } = await backendApi.get<QuestionDetails>(
+        `/questions/${id}`,
+      );
+      return data;
+    } catch (error) {
+      if (isNotFound(error, "Question not found")) return null;
+      throw error;
+    }
+  },
+);
 
 export const getAnswer = async (questionId: string): Promise<Answer | null> => {
   try {
