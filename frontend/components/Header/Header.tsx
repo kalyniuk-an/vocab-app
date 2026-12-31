@@ -10,8 +10,11 @@ const LINKS = [
   { href: "/questions", label: "Питання" },
 ];
 
-export default function Header() {
+const ADMIN_LINK = { href: "/admin/suggestions", label: "Перевірка" };
+
+export default function Header({ isAdmin }: { isAdmin: boolean }) {
   const pathname = usePathname();
+  const links = isAdmin ? [...LINKS, ADMIN_LINK] : LINKS;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -20,7 +23,7 @@ export default function Header() {
     <header className={css.header}>
       <nav className={css.nav} aria-label="Головне меню">
         <ul className={css.list}>
-          {LINKS.map(({ href, label }) => (
+          {links.map(({ href, label }) => (
             <li key={href}>
               <Link
                 href={href}
