@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header/Header";
 import Snow from "@/components/Snow/Snow";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Snow />
         <Header isAdmin={Boolean(process.env.ADMIN_KEY)} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
